@@ -4,46 +4,35 @@ const fs = require("node:fs"),
   { spawn } = require("node:child_process");
 const { pipeline } = require("node:stream/promises");
 const { catalog, fps } = require("./recipes/index.cjs");
-const hatchling = require("./hatchling.cjs");
+const defaults = path.resolve(__dirname, "../assets/poses");
 const svg = (s) =>
   Buffer.from(
     '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">' +
       s +
       "</svg>",
   );
-async function* frames(name, poses) {
+async function* frames(name, poses = defaults) {
   const sharp = require("sharp"),
     cache = new Map(),
     clip = catalog[name];
   for (let i = 0; i < Math.round(fps * clip.duration); i++) {
     let { pose, x, y, fx, bg } = clip.frame(i);
-    let art;
-    if (poses) {
-      if (!cache.has(pose)) {
-        const file = path.join(poses, pose + ".png");
-        const { width, height, hasAlpha } = await sharp(file).metadata();
-        if (width !== 640 || height !== 360 || !hasAlpha)
-          throw Error(file + " 需要 640 × 360 透明 PNG");
-        cache.set(pose, fs.readFileSync(file));
-      }
-      art =
-        '<image x="' +
-        x +
-        '" y="' +
-        y +
-        '" width="640" height="360" href="data:image/png;base64,' +
-        cache.get(pose).toString("base64") +
-        '"/>';
-    } else {
-      art =
-        '<g transform="translate(' +
-        x +
-        " " +
-        y +
-        ')">' +
-        hatchling(name, i / fps, pose) +
-        "</g>";
+
+    if (!cache.has(pose)) {
+      const file = path.join(poses, pose + ".png");
+      const { width, height, hasAlpha } = await sharp(file).metadata();
+      if (width !== 640 || height !== 360 || !hasAlpha)
+        throw Error(file + " 需要 640 × 360 透明 PNG");
+      cache.set(pose, fs.readFileSync(file));
     }
+    const art =
+      '<image x="' +
+      x +
+      '" y="' +
+      y +
+      '" width="640" height="360" href="data:image/png;base64,' +
+      cache.get(pose).toString("base64") +
+      '"/>';
     yield await sharp(svg((bg || "") + art + (fx || "")))
       .ensureAlpha()
       .raw()

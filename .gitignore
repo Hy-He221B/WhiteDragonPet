@@ -18,9 +18,11 @@ local/
 dist/
 out/
 *.webm
-!examples/*.webm
 *.png
 *.jpg
 *.webp
 *.gif
 !docs/demo.gif
+!assets/turnarounds/*.png
+!assets/poses/*.png
+!assets/clips/*.webm

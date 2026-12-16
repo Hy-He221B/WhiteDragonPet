@@ -87,6 +87,60 @@
       flex-wrap: wrap;
       color: #68657b;
     }
+
+    main {
+      max-width: 960px;
+      margin: 2vh auto;
+    }
+    h1 {
+      font-size: 28px;
+      margin-top: 12px;
+    }
+    .stage {
+      background-color: #ede9fa;
+      background-image: radial-gradient(#d8d0ee 1px, transparent 1.5px);
+    }
+    .dark {
+      background: #302943;
+    }
+    nav {
+      display: grid;
+      gap: 9px;
+    }
+    .group {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      align-items: baseline;
+      font-size: 14px;
+      color: #695988;
+    }
+    .group div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    button {
+      padding: 3px 10px;
+    }
+    button:hover {
+      border-color: #7961aa;
+    }
+    [aria-pressed="true"] {
+      background: #624b90;
+      border-color: #624b90;
+    }
+    @media (min-width: 760px) {
+      video {
+        max-height: 360px;
+      }
+    }
+    @media (max-width: 759px) {
+      .stage {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+    }
   </style>
   <main>
     <header>
@@ -98,7 +152,7 @@
     </p>
     <div class="stage">
       <video
-        src="examples/星尘.webm"
+        src="assets/clips/星尘.webm"
         aria-label="星尘"
         autoplay
         muted
@@ -108,11 +162,73 @@
       ></video>
     </div>
     <nav aria-label="选择动作">
-      <button aria-pressed="true">星尘</button>
-      <button aria-pressed="false">悬空</button>
-      <button aria-pressed="false">过度防御</button>
-      <button aria-pressed="false">阿巴待机</button>
-      <button aria-pressed="false">呼呼</button>
+      <div class="group">
+        <strong>日常</strong>
+        <div>
+          <button aria-pressed="true">星尘</button
+          ><button aria-pressed="false">挥手</button
+          ><button aria-pressed="false">歪头</button
+          ><button aria-pressed="false">回眸</button
+          ><button aria-pressed="false">小跑</button
+          ><button aria-pressed="false">悬空</button
+          ><button aria-pressed="false">伸懒腰</button
+          ><button aria-pressed="false">困啦</button
+          ><button aria-pressed="false">呼呼</button
+          ><button aria-pressed="false">醒啦</button>
+        </div>
+      </div>
+      <div class="group">
+        <strong>工作</strong>
+        <div>
+          <button aria-pressed="false">敲键盘</button
+          ><button aria-pressed="false">读论文</button
+          ><button aria-pressed="false">记灵感</button
+          ><button aria-pressed="false">想一想</button
+          ><button aria-pressed="false">等一下</button
+          ><button aria-pressed="false">搞定啦</button>
+        </div>
+      </div>
+      <div class="group">
+        <strong>阿巴</strong>
+        <div>
+          <button aria-pressed="false">阿巴待机</button
+          ><button aria-pressed="false">阿巴阿巴</button
+          ><button aria-pressed="false">过度防御</button
+          ><button aria-pressed="false">推理超时</button
+          ><button aria-pressed="false">上下文溢出</button
+          ><button aria-pressed="false">模型降级</button
+          ><button aria-pressed="false">重新生成</button
+          ><button aria-pressed="false">晕乎乎</button>
+        </div>
+      </div>
+      <div class="group">
+        <strong>模型梗</strong>
+        <div>
+          <button aria-pressed="false">上下文满了</button
+          ><button aria-pressed="false">草莓有几个R</button
+          ><button aria-pressed="false">推理过热</button
+          ><button aria-pressed="false">Token见底</button
+          ><button aria-pressed="false">幻觉蘑菇</button
+          ><button aria-pressed="false">递归小龙</button
+          ><button aria-pressed="false">橡皮擦</button>
+        </div>
+      </div>
+      <div class="group">
+        <strong>玩耍</strong>
+        <div>
+          <button aria-pressed="false">接星星</button
+          ><button aria-pressed="false">放克吉他</button
+          ><button aria-pressed="false">热拿铁</button
+          ><button aria-pressed="false">草莓大福</button
+          ><button aria-pressed="false">抱抱大肥鱼</button
+          ><button aria-pressed="false">火焰喷嚏</button
+          ><button aria-pressed="false">送你一颗心</button
+          ><button aria-pressed="false">听放克</button
+          ><button aria-pressed="false">打小鼓</button
+          ><button aria-pressed="false">纸飞机</button
+          ><button aria-pressed="false">抱星星</button>
+        </div>
+      </div>
     </nav>
     <footer>
       <button id="background">切换深色背景</button
@@ -128,13 +244,16 @@
     const video = document.querySelector("video"),
       stage = document.querySelector(".stage"),
       buttons = document.querySelectorAll("nav button");
-    const stories = [
-      document.querySelector("#story").textContent,
-      "被鼠标拎起来了。先扑两下翅膀。",
-      "你只是想打声招呼，她已经把盾举起来了。",
-      "上一条指令是什么来着……阿巴，阿巴。",
-      "收起翅膀，今天的任务明天再想。",
-    ];
+    const stories = {
+      星尘: document.querySelector("#story").textContent,
+      悬空: "被鼠标拎起来了。先扑两下翅膀。",
+      过度防御: "你只是想打声招呼，她已经把盾举起来了。",
+      阿巴待机: "上一条指令是什么来着……阿巴，阿巴。",
+      呼呼: "收起翅膀，今天的任务明天再想。",
+      敲键盘: "在写了，在写了。",
+      草莓有几个R: "Strawberry，容我再数一次。",
+      放克吉他: "编译还要一会儿，先来一段 Funk。",
+    };
     let localURL;
     function play(url, name, caption, selection) {
       if (localURL) URL.revokeObjectURL(localURL);
@@ -149,12 +268,12 @@
       video.play().catch(() => {});
     }
     buttons.forEach(
-      (b, i) =>
+      (b) =>
         (b.onclick = () =>
           play(
-            "examples/" + b.textContent + ".webm",
+            "assets/clips/" + b.textContent + ".webm",
             b.textContent,
-            stories[i],
+            stories[b.textContent] || b.textContent,
             b,
           )),
     );

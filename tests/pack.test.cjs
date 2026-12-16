@@ -7,12 +7,15 @@ const { getPack } = require("../app/pack.cjs");
 const { catalog, fps } = require("../tools/recipes/index.cjs");
 const { frames } = require("../tools/render.cjs");
 
-test("example pack supports all four mouse states", () => {
-  const p = getPack(path.join(__dirname, "../examples"));
-  assert.equal(p.clips.length, 5);
+test("default dragon pack supports all four mouse states", () => {
+  const p = getPack(path.join(__dirname, "../assets/clips"));
+  assert.deepEqual(
+    p.clips.map((c) => c.name).sort(),
+    Object.keys(catalog).sort(),
+  );
   assert.deepEqual(
     [p.idle, p.tap, p.drag, p.sleep],
-    ["星尘", "过度防御", "悬空", "呼呼"],
+    ["星尘", "阿巴阿巴", "悬空", "呼呼"],
   );
 });
 test("custom folder only includes direct WebM children", (t) => {
@@ -53,7 +56,7 @@ test("the first frame has a transparent corner and a visible centre", async () =
   assert.equal(value[3], 0);
   assert.ok(value[(640 * 180 + 320) * 4 + 3] > 245);
 });
-test("an external full pose can be used without the demo character", async (t) => {
+test("an external full pose can be used in place of the built-in artwork", async (t) => {
   const sharp = require("sharp");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pose-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -66,4 +69,22 @@ test("an external full pose can be used without the demo character", async (t) =
   const { value } = await frames("星尘", dir).next();
   const centre = (640 * 180 + 320) * 4;
   assert.deepEqual([...value.subarray(centre, centre + 4)], [255, 0, 102, 255]);
+});
+
+test("every scheduled pose is an aligned RGBA image", async () => {
+  const sharp = require("sharp");
+  const ids = new Set();
+  for (const { duration, frame } of Object.values(catalog)) {
+    for (let i = 0; i < Math.round(duration * fps); i++) ids.add(frame(i).pose);
+  }
+  for (const pose of ids) {
+    const m = await sharp(
+      path.join(__dirname, "../assets/poses", pose + ".png"),
+    ).metadata();
+    assert.deepEqual(
+      [m.width, m.height, m.hasAlpha],
+      [640, 360, true],
+      String(pose),
+    );
+  }
 });

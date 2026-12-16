@@ -9,7 +9,7 @@ const {
 } = require("electron");
 const path = require("node:path");
 const { getPack } = require("./pack.cjs");
-const defaults = path.join(__dirname, "../examples");
+const defaults = path.join(__dirname, "../assets/clips");
 const folder = process.argv.find((x) => x.startsWith("--pack="))?.slice(7);
 const smoke = process.argv.includes("--smoke-test");
 let win,
@@ -45,7 +45,7 @@ function menu() {
     { label: "动作", submenu },
     { label: "睡觉 / 叫醒", click: () => send("sleep") },
     { label: "加载本地角色包…", click: choose },
-    { label: "恢复示例", click: () => setPack(defaults) },
+    { label: "恢复 GPT 小龙娘", click: () => setPack(defaults) },
     { type: "separator" },
     { label: "退出", click: () => app.quit() },
   ]).popup({ window: win });

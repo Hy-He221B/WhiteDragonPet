@@ -460,7 +460,7 @@
       </button>
     </header>
     <p class="tip">
-      给每一行选一张横向三视图，按正、侧、背排列。点击角色可放大对照。
+      点击角色对照日常和阿巴，左右键切换视角。也可以换成自己的三视图。
     </p>
     <div class="row axes">
       <i></i>
@@ -484,7 +484,7 @@
           </svg>
         </div>
         <h2>日常</h2>
-        <button class="out">选图 ↑</button
+        <button class="out">换图 ↑</button
         ><input hidden type="file" accept="image/png,image/jpeg,image/webp" />
       </aside>
     </section>
@@ -502,13 +502,8 @@
           </svg>
         </div>
         <h2>阿巴</h2>
-        <a
-          href="https://xn--pssy23gqgbz2d718b.com/works/gpt202610310001.html"
-          rel="noreferrer"
-          target="_blank"
-          >看原图 ↗</a
-        >
-        <button class="out">选图 ↑</button
+
+        <button class="out">换图 ↑</button
         ><input hidden type="file" accept="image/png,image/jpeg,image/webp" />
       </aside>
     </section>
@@ -518,7 +513,15 @@
         ><b style="background: #c6b4ed"></b><b style="background: #705798"></b
         ><b style="background: #39294e"></b><b style="background: #aeedf1"></b>
       </div>
-      <p>图片只在本地打开，刷新后清空。</p>
+      <p>
+        原图署名「这个刀子真甜」 ·
+        <a
+          href="https://xn--pssy23gqgbz2d718b.com/works/gpt202610310001.html"
+          target="_blank"
+          rel="noreferrer"
+          >图库来源 ↗</a
+        >
+      </p>
     </footer>
   </main>
   <dialog aria-label="并排对照">
@@ -607,12 +610,15 @@
     for (const d of data) {
       const s = $("#" + d.id),
         input = s.querySelector("input"),
-        button = s.querySelector("button"),
-        empty = document.createElement("button");
-      empty.className = "empty";
-      empty.textContent = "＋ 导入" + d.name + "三视图";
-      s.append(empty);
-      button.onclick = empty.onclick = () => input.click();
+        button = s.querySelector("button");
+      const link = document.createElement("a");
+      d.src = "assets/turnarounds/" + d.id + ".png";
+      link.href = d.src;
+      link.download = "小白龙·" + d.name + ".png";
+      link.textContent = "保存三视图 ↓";
+      s.querySelector("aside").insertBefore(link, button);
+      angles.forEach((_, k) => s.append(figure(d, k, false)));
+      button.onclick = () => input.click();
       input.onchange = async () => {
         const file = input.files[0];
         if (!file) return;
@@ -629,7 +635,7 @@
           alert("图片无法读取");
           return;
         }
-        if (d.src) URL.revokeObjectURL(d.src);
+        if (d.src.startsWith("blob:")) URL.revokeObjectURL(d.src);
         d.src = next;
         d.width = img.naturalWidth;
         d.height = img.naturalHeight;
@@ -637,7 +643,8 @@
           d.width === d.w && d.height === (d.id === "daily" ? 941 : 1396)
         );
         button.textContent = "换图 ↑";
-        empty.remove();
+        link.href = next;
+        link.download = file.name;
         s.querySelectorAll(".view").forEach((b) => b.remove());
         angles.forEach((_, k) => s.append(figure(d, k, false)));
       };
