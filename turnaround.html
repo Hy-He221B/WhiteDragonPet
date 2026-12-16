@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>小白龙 · 日常与阿巴三视图</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: light;
+      --ink: #372e53;
+      --muted: #726888;
+      --plum: #8362bf;
+      --rule: #e7e0f0;
+      --aqua: #32879b;
+    }
+    body {
+      margin: 0;
+      font:
+        14px/1.5 -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        sans-serif;
+      color: var(--ink);
+      background-color: #f6f4fb;
+      background-image: radial-gradient(#ddd6ec 0.7px, transparent 0.8px);
+      background-size: 17px 17px;
+    }
+    main {
+      width: min(96%, max(780px, 98svh), 1160px);
+      margin: clamp(10px, 2vh, 32px) auto;
+      padding: clamp(16px, 2.5vw, 36px);
+      border: 1px solid #e6def0;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 12px 42px #5345780b;
+    }
+    header,
+    footer,
+    nav,
+    .title,
+    aside,
+    .group {
+      display: flex;
+      align-items: center;
+    }
+    header,
+    footer,
+    nav {
+      justify-content: space-between;
+    }
+    .title {
+      gap: 14px;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font-family: "Songti SC", "Noto Serif CJK SC", serif;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+    }
+    .title p {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      padding-left: 14px;
+      border-left: 1px solid #d8cde6;
+    }
+    .sigil {
+      width: 40px;
+      height: 46px;
+    }
+    button,
+    a {
+      color: inherit;
+      font: inherit;
+    }
+    button {
+      border: 0;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #9375d9;
+      outline-offset: 3px;
+    }
+    .out {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 13px;
+      color: #645082;
+      padding: 7px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 9px;
+    }
+    .out:hover {
+      background: #f6f3fe;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 16% repeat(3, minmax(0, 1fr));
+      align-items: center;
+    }
+    .axes {
+      margin-top: 19px;
+      border-block: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 12px;
+      padding: 8px 0;
+      letter-spacing: 0.16em;
+      text-align: center;
+    }
+    .axes span {
+      font-size: 10px;
+      font-family: Georgia, serif;
+      letter-spacing: 0.12em;
+      color: #958ba5;
+      margin-left: 8px;
+    }
+    .axes i {
+      width: 44px;
+      display: block;
+      height: 1px;
+      background: #b4a0d8;
+      position: relative;
+    }
+    .axes i:after {
+      position: absolute;
+      right: 0;
+      top: -2px;
+      width: 5px;
+      height: 5px;
+      background: #b4a0d8;
+      transform: rotate(45deg);
+      content: "";
+    }
+    section.row {
+      padding-block: clamp(9px, 1.6vh, 24px);
+    }
+    section + section {
+      border-top: 1px dashed #dcd3e9;
+    }
+    aside {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 5px;
+      padding-left: 3px;
+    }
+    aside .n {
+      font:
+        italic 23px/1.25 Georgia,
+        serif;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--plum);
+    }
+    aside svg {
+      width: 19px;
+      height: 22px;
+    }
+    #aba .n {
+      color: var(--aqua);
+    }
+    h2 {
+      font-size: clamp(20px, 2.2vw, 26px);
+      letter-spacing: 0.06em;
+    }
+    aside a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      border-bottom: 1px solid #ddd4ea;
+      margin-top: 6px;
+      padding-bottom: 1px;
+    }
+    aside a:hover,
+    footer a:hover {
+      color: var(--plum);
+    }
+    .view {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+      width: 100%;
+      aspect-ratio: 620/798;
+      border-radius: 8px;
+    }
+    .view img {
+      display: block;
+      position: absolute;
+      max-width: none;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+    }
+    .view:hover {
+      box-shadow: inset 0 0 0 1px #e9dffb;
+    }
+    footer {
+      gap: 16px;
+      border-top: 1px solid var(--rule);
+      padding-top: 14px;
+      color: #796e8d;
+      font-size: 12px;
+    }
+    footer a {
+      text-underline-offset: 3px;
+      text-decoration-color: #c7bbdb;
+    }
+    .group {
+      gap: 6px;
+    }
+    .group b {
+      width: 16px;
+      height: 16px;
+      border: 1px solid #53477718;
+      border-radius: 50%;
+    }
+    dialog {
+      width: min(96vw, 1000px, 131svh);
+      border: 0;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 18px;
+      max-height: 95svh;
+    }
+    dialog::backdrop {
+      background: #28223f92;
+      backdrop-filter: blur(5px);
+    }
+    nav {
+      gap: 12px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 12px;
+    }
+    nav button {
+      padding: 3px 10px;
+      font-size: 20px;
+      border-radius: 8px;
+      background: #f6f3fb;
+    }
+    nav strong {
+      flex: 1;
+      text-align: center;
+      letter-spacing: 0.13em;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pair .view {
+      cursor: default;
+    }
+    .pair .view:hover {
+      box-shadow: none;
+    }
+    .pair p {
+      padding: 4px 0;
+      font-family: "Songti SC", serif;
+      font-size: 17px;
+    }
+    @media (max-width: 680px) {
+      main {
+        width: 96%;
+        border-radius: 13px;
+        padding: 15px 10px;
+        margin: 8px auto;
+      }
+      .title {
+        gap: 7px;
+      }
+      .sigil {
+        width: 26px;
+        height: 34px;
+      }
+      .title p {
+        padding-left: 7px;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      .out {
+        font-size: 12px;
+        padding: 5px 8px;
+      }
+      .out svg,
+      .axes i,
+      .axes span {
+        display: none;
+      }
+      .row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .axes {
+        margin-top: 12px;
+        font-size: 11px;
+        padding-block: 5px;
+      }
+      aside {
+        grid-column: 1/-1;
+        flex-direction: row;
+        gap: 8px;
+        align-items: center;
+        margin: 0 2px 6px;
+        padding: 0;
+      }
+      aside .n {
+        font-size: 16px;
+        gap: 4px;
+      }
+      aside svg {
+        height: 17px;
+        width: 15px;
+      }
+      aside a {
+        margin: 0 0 0 auto;
+        font-size: 11px;
+      }
+      footer {
+        font-size: 10px;
+        gap: 5px;
+        padding-top: 10px;
+      }
+      .group {
+        gap: 3px;
+      }
+      .group b {
+        height: 10px;
+        width: 10px;
+      }
+      dialog {
+        padding: 12px;
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button {
+        font-size: 17px;
+      }
+      .pair {
+        gap: 4px;
+      }
+    }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      body {
+        background: white;
+      }
+      main {
+        width: 100%;
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+      }
+      .out,
+      aside a,
+      dialog {
+        display: none !important;
+      }
+      .row {
+        grid-template-columns: 16% repeat(3, minmax(0, 1fr));
+      }
+      aside {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: start;
+      }
+      .axes span {
+        display: inline;
+      }
+      .axes i {
+        display: block;
+      }
+      section.row {
+        padding-block: 5mm;
+      }
+      header {
+        padding-top: 4mm;
+      }
+    }
+    .tip {
+      color: var(--muted);
+      margin-top: 1em;
+    }
+    .row .empty {
+      grid-column: span 3;
+      min-height: 150px;
+      border: 1px dashed #c9bfe4;
+      border-radius: 12px;
+      color: #765ba5;
+      background: #faf8ff;
+    }
+    @media print {
+      .tip,
+      footer,
+      section:has(.empty) {
+        display: none;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="title">
+        <svg class="sigil" viewBox="0 0 44 50" aria-hidden="true">
+          <path
+            d="M21 3Q22 22 38 26Q23 28 21 47Q18 29 4 26Q19 22 21 3Z"
+            fill="#e5dcfc"
+            stroke="#8666be"
+            stroke-width="1.4"
+          />
+          <path
+            d="M35 2Q36 10 42 11Q36 12 35 20Q34 12 28 11Q34 10 35 2Z"
+            fill="#9276c9"
+          />
+          <circle cx="7" cy="40" r="3.2" fill="#8ecdd9" />
+        </svg>
+        <h1>小白龙</h1>
+        <p>角色三视图</p>
+      </div>
+      <button class="out" onclick="window.print()">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        >
+          <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z" /></svg
+        >打印 / PDF
+      </button>
+    </header>
+    <p class="tip">
+      给每一行选一张横向三视图，按正、侧、背排列。点击角色可放大对照。
+    </p>
+    <div class="row axes">
+      <i></i>
+      <div>正面<span>FRONT</span></div>
+      <div>侧面<span>SIDE</span></div>
+      <div>背面<span>BACK</span></div>
+    </div>
+    <section id="daily" class="row">
+      <aside>
+        <div class="n">
+          01<svg
+            viewBox="0 0 20 22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+          >
+            <path
+              d="M10 1Q11 10 19 11Q11 12 10 21Q9 12 1 11Q9 10 10 1Z"
+              fill="#eee8fc"
+            />
+          </svg>
+        </div>
+        <h2>日常</h2>
+        <button class="out">选图 ↑</button
+        ><input hidden type="file" accept="image/png,image/jpeg,image/webp" />
+      </aside>
+    </section>
+    <section id="aba" class="row">
+      <aside>
+        <div class="n">
+          02<svg
+            viewBox="0 0 20 22"
+            fill="#e1f7fb"
+            stroke="currentColor"
+            stroke-width="1.35"
+          >
+            <path d="M10 2C8 6 3 10 3 14a7 7 0 0 0 14 0C17 10 12 6 10 2Z" />
+            <path d="M6 13q-1 3 2 4" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h2>阿巴</h2>
+        <button class="out">选图 ↑</button
+        ><input hidden type="file" accept="image/png,image/jpeg,image/webp" />
+      </aside>
+    </section>
+    <footer>
+      <div class="group" aria-hidden="true">
+        <b style="background: #faf8ff"></b><b style="background: #e6dff9"></b
+        ><b style="background: #c6b4ed"></b><b style="background: #705798"></b
+        ><b style="background: #39294e"></b><b style="background: #aeedf1"></b>
+      </div>
+      <p>图片只在本地打开，刷新后清空。</p>
+    </footer>
+  </main>
+  <dialog aria-label="并排对照">
+    <nav>
+      <button aria-label="上一视角" id="prev">‹</button><strong></strong
+      ><button aria-label="下一视角" id="next">›</button
+      ><button aria-label="关闭" id="close">×</button>
+    </nav>
+    <div class="pair"></div>
+  </dialog>
+  <script>
+    const data = [
+      {
+        id: "daily",
+        name: "日常",
+        w: 1672,
+        scale: 1,
+        top: 63,
+        centers: [303, 860, 1377],
+        edges: [0, 611, 1098, 1672],
+        src: "",
+      },
+      {
+        id: "aba",
+        name: "阿巴",
+        w: 2480,
+        scale: 749 / 1110,
+        top: 93,
+        centers: [449, 1277, 2046],
+        edges: [0, 905, 1627, 2480],
+        src: "",
+      },
+    ];
+    const $ = (q) => document.querySelector(q),
+      modal = $("dialog"),
+      angles = ["正面", "侧面", "背面"];
+    let angle = 0;
+    function figure(d, k, big) {
+      let box = document.createElement(big ? "div" : "button"),
+        img = new Image();
+      box.className = "view";
+      img.alt = "小白龙 · " + d.name + " · " + angles[k];
+      img.src = d.src;
+      const [start, end] = d.edges.slice(k, k + 2);
+      img.style.width = (d.w * d.scale) / 6.2 + "%";
+      img.style.left = (310 - d.centers[k] * d.scale) / 6.2 + "%";
+      img.style.top = (-d.top * d.scale) / 7.98 + "%";
+      if (d.thirds) {
+        img.style.width = "300%";
+        img.style.left = -100 * k + "%";
+        img.style.top = "50%";
+        img.style.transform = "translateY(-50%)";
+        box.style.aspectRatio = d.width / 3 + "/" + d.height;
+      } else
+        img.style.clipPath =
+          "inset(0 " +
+          (100 - (end * 100) / d.w) +
+          "% 0 " +
+          (start * 100) / d.w +
+          "%)";
+      box.append(img);
+      if (!big) {
+        box.setAttribute("aria-label", "放大对比" + angles[k]);
+        box.title = "放大对比" + angles[k];
+        box.onclick = () => {
+          compare(k);
+          modal.showModal();
+        };
+      }
+      return box;
+    }
+    function compare(k) {
+      angle = (k + 3) % 3;
+      $("nav strong").textContent = angles[angle] + "对照";
+      $(".pair").replaceChildren();
+      for (const d of data) {
+        if (!d.src) continue;
+        let col = document.createElement("div"),
+          caption = document.createElement("p");
+        caption.textContent = d.name;
+        col.append(figure(d, angle, true), caption);
+        $(".pair").append(col);
+      }
+    }
+
+    for (const d of data) {
+      const s = $("#" + d.id),
+        input = s.querySelector("input"),
+        button = s.querySelector("button"),
+        empty = document.createElement("button");
+      empty.className = "empty";
+      empty.textContent = "＋ 导入" + d.name + "三视图";
+      s.append(empty);
+      button.onclick = empty.onclick = () => input.click();
+      input.onchange = async () => {
+        const file = input.files[0];
+        if (!file) return;
+        input.value = "";
+        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type))
+          return alert("请选 PNG、JPEG 或 WebP");
+        const next = URL.createObjectURL(file),
+          img = new Image();
+        img.src = next;
+        try {
+          await img.decode();
+        } catch {
+          URL.revokeObjectURL(next);
+          alert("图片无法读取");
+          return;
+        }
+        if (d.src) URL.revokeObjectURL(d.src);
+        d.src = next;
+        d.width = img.naturalWidth;
+        d.height = img.naturalHeight;
+        d.thirds = !(
+          d.width === d.w && d.height === (d.id === "daily" ? 941 : 1396)
+        );
+        button.textContent = "换图 ↑";
+        empty.remove();
+        s.querySelectorAll(".view").forEach((b) => b.remove());
+        angles.forEach((_, k) => s.append(figure(d, k, false)));
+      };
+    }
+
+    $("#prev").onclick = () => compare(angle - 1);
+    $("#next").onclick = () => compare(angle + 1);
+    $("#close").onclick = () => modal.close();
+    modal.onkeydown = (e) => {
+      if (e.key === "ArrowRight") compare(angle + 1);
+      if (e.key === "ArrowLeft") compare(angle - 1);
+    };
+    modal.onclick = (e) => {
+      if (e.target === modal) modal.close();
+    };
+  </script>
+</html>

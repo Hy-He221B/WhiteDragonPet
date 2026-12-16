@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小白龙的动作本 · WhiteDragonPet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #272740;
+      background: #f9f8f3;
+      font:
+        16px/1.65 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 790px;
+      margin: 5vh auto;
+      padding: 0 5% 36px;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    header {
+      border-bottom: 1px solid #d9d5d4;
+      padding-bottom: 14px;
+      color: #42544f;
+    }
+    h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      margin: 0.8em 0 0.1em;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+    p {
+      margin: 0 0 18px;
+      color: #626071;
+    }
+    .stage {
+      border-radius: 18px;
+      background:
+        radial-gradient(#b6d5ca 1px, transparent 1.5px) 50% 50% / 18px 18px,
+        #dcece6;
+      overflow: hidden;
+    }
+    .dark {
+      background: #2a2943;
+    }
+    video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16/9;
+    }
+    button {
+      font: inherit;
+      padding: 6px 15px;
+      border: 1px solid #cfcacc;
+      background: transparent;
+      color: inherit;
+      border-radius: 24px;
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 18px 0 24px;
+    }
+    button:hover {
+      border-color: #306352;
+    }
+    [aria-pressed="true"] {
+      background: #26574b;
+      color: white;
+      border-color: #26574b;
+    }
+    footer {
+      font-size: 14px;
+      flex-wrap: wrap;
+      color: #68657b;
+    }
+  </style>
+  <main>
+    <header>
+      <strong>WhiteDragonPet</strong><a href="CONTRIBUTING.md">参与创作 ↗</a>
+    </header>
+    <h1>小白龙的动作本</h1>
+    <p id="story" aria-live="polite">
+      等你写完这一行代码，小龙已经接住了几颗星星。
+    </p>
+    <div class="stage">
+      <video
+        src="examples/星尘.webm"
+        aria-label="星尘"
+        autoplay
+        muted
+        loop
+        playsinline
+        controls
+      ></video>
+    </div>
+    <nav aria-label="选择动作">
+      <button aria-pressed="true">星尘</button>
+      <button aria-pressed="false">悬空</button>
+      <button aria-pressed="false">过度防御</button>
+      <button aria-pressed="false">阿巴待机</button>
+      <button aria-pressed="false">呼呼</button>
+    </nav>
+    <footer>
+      <button id="background">切换深色背景</button
+      ><span>拖入一段本地 WebM，对比透明边缘和动作衔接。</span>
+    </footer>
+    <p hidden id="error">
+      浏览器无法播放这段 WebM。可以换用 Chrome，或<a href="docs/demo.gif"
+        >看动图预览</a
+      >。
+    </p>
+  </main>
+  <script>
+    const video = document.querySelector("video"),
+      stage = document.querySelector(".stage"),
+      buttons = document.querySelectorAll("nav button");
+    const stories = [
+      document.querySelector("#story").textContent,
+      "被鼠标拎起来了。先扑两下翅膀。",
+      "你只是想打声招呼，她已经把盾举起来了。",
+      "上一条指令是什么来着……阿巴，阿巴。",
+      "收起翅膀，今天的任务明天再想。",
+    ];
+    let localURL;
+    function play(url, name, caption, selection) {
+      if (localURL) URL.revokeObjectURL(localURL);
+      localURL = selection ? null : url;
+      document.querySelector("#error").hidden = true;
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === selection)),
+      );
+      document.querySelector("#story").textContent = caption;
+      video.setAttribute("aria-label", name);
+      video.src = url;
+      video.play().catch(() => {});
+    }
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () =>
+          play(
+            "examples/" + b.textContent + ".webm",
+            b.textContent,
+            stories[i],
+            b,
+          )),
+    );
+    document.querySelector("#background").onclick = (e) => {
+      e.currentTarget.textContent = stage.classList.toggle("dark")
+        ? "切换浅色背景"
+        : "切换深色背景";
+    };
+    document.ondragover = (e) => e.preventDefault();
+    document.ondrop = (e) => {
+      e.preventDefault();
+      const f = e.dataTransfer.files[0];
+      if (f && /\.webm$/i.test(f.name))
+        play(URL.createObjectURL(f), f.name, "本地预览 · " + f.name);
+    };
+    video.onerror = () => {
+      document.querySelector("#error").hidden = false;
+    };
+    if (video.error) video.onerror();
+  </script>
+</html>
